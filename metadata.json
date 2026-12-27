@@ -1,0 +1,6 @@
+{
+  "name": "A Birthday Celebration for Elena",
+  "description": "A dreamy, cinematic, and interactive birthday surprise experience with photo memories, an animated letter, interactive wishes, and music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
