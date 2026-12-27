@@ -70,6 +70,54 @@ export interface BirthdayConfig {
  * Replace music by placing an MP3 in /public/music/ and updating `filePath`.
  * ----------------------------------------------------------------------------
  */
+const memoryImageModules = import.meta.glob<string>(
+  '../assets/images/WhatsApp Image *.jpeg',
+  { eager: true, import: 'default' }
+);
+
+const MEMORY_CAPTIONS = [
+  'My favorite smile',
+  'Always making memories',
+  'Pure happiness together',
+  'Bestie energy forever',
+  'A moment I treasure',
+  'Laughing our hearts out',
+  'Golden little moment',
+  'Unforgettable days',
+  'Simply iconic, Soni',
+  'Forever my safe place',
+  'Chaos & good vibes',
+  'Little pieces of joy',
+  'Partners in everything',
+  'Sunlight & smiles',
+  'One for the keepsakes',
+  'Still my favorite person',
+  'Magic in ordinary days',
+  'Nothing beats this vibe',
+  'Smiles that stay forever',
+  'Best friend goals',
+  'Captured forever',
+  'Brightening every room',
+  'Our kind of fun',
+  'Zero dull moments',
+  'Warmest memories',
+  'Always better together',
+  'Here for a lifetime',
+  'So proud of you',
+  'Forever grateful for you',
+];
+
+const defaultPhotos: PhotoMemory[] = Object.entries(memoryImageModules)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, src], idx) => ({
+    id: `photo-${idx + 1}`,
+    src,
+    caption: MEMORY_CAPTIONS[idx % MEMORY_CAPTIONS.length],
+    date: `Memory ${idx + 1}`,
+    location: 'Together',
+    alt: `Birthday memory ${idx + 1} with Soni`,
+  }));
+
 export const birthdayConfig: BirthdayConfig = {
   personName: 'Soni',
   senderName: 'Your forever bestie',
@@ -150,56 +198,7 @@ export const birthdayConfig: BirthdayConfig = {
   },
 
   photoFilter: 'original',
-  photos: [
-    {
-      id: 'photo-1',
-      src: '/src/assets/images/memory_sunset_coast_1798356891038.jpg',
-      caption: 'Golden hour by the water',
-      date: 'Summer',
-      location: 'The Boardwalk',
-      alt: 'Wooden coastal boardwalk leading into a glowing golden sunset over calm ocean waves',
-    },
-    {
-      id: 'photo-2',
-      src: '/src/assets/images/memory_coffee_morning_1798356892234.jpg',
-      caption: 'Endless catch-up mornings',
-      date: 'Spring',
-      location: 'Corner Café',
-      alt: 'Sunlit cafe table with two porcelain espresso cups, a croissant, and blush flowers',
-    },
-    {
-      id: 'photo-3',
-      src: '/src/assets/images/hero_celebration_portrait_1798356890446.jpg',
-      caption: 'My favorite smile in warm light',
-      date: 'Birthday',
-      location: 'By the Window',
-      alt: 'Warm sunlit portrait holding blush garden roses beside sheer linen curtains and a candle',
-    },
-    {
-      id: 'photo-4',
-      src: '/src/assets/images/memory_sparklers_night_1798356891965.jpg',
-      caption: 'Sparklers & midnight wishes',
-      date: 'Autumn',
-      location: 'Under the Stars',
-      alt: 'Hands holding glowing golden sparklers against a deep twilight sky',
-    },
-    {
-      id: 'photo-5',
-      src: '/src/assets/images/memory_flowers_table_1798356889731.jpg',
-      caption: 'Candlelight & roses for my bestie',
-      date: 'Evening',
-      location: 'Favorite Table',
-      alt: 'Candlelight dinner table with blush garden roses and two champagne flutes',
-    },
-    {
-      id: 'photo-6',
-      src: '/src/assets/images/memory_lantern_sky_1798356892296.jpg',
-      caption: 'Every wish rising skyward',
-      date: 'December',
-      location: 'Lantern Lake',
-      alt: 'Warm glowing paper lanterns drifting upward into a starry indigo twilight sky',
-    },
-  ],
+  photos: defaultPhotos,
 
   letterGreeting: 'Dear Soniii,',
   letterParagraphs: [

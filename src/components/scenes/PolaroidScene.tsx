@@ -235,7 +235,7 @@ export function PolaroidScene({ onNext }: PolaroidSceneProps) {
                 key={photo.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.07, duration: 0.55 }}
+                transition={{ delay: Math.min(idx, 6) * 0.06, duration: 0.55 }}
                 className="relative shrink-0 snap-center animate-polaroid-sway group"
                 style={
                   {

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { birthdayConfig, BirthdayConfig } from '../data/birthdayConfig';
 
-const STORAGE_KEY = 'birthday_story_config_v5';
+const STORAGE_KEY = 'birthday_story_config_v6';
 
 interface BirthdayContextValue {
   config: BirthdayConfig;
