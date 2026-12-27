@@ -71,52 +71,54 @@ export interface BirthdayConfig {
  * ----------------------------------------------------------------------------
  */
 const memoryImageModules = import.meta.glob<string>(
-  '../assets/images/WhatsApp Image *.jpeg',
+  '../assets/images/*.jpeg',
   { eager: true, import: 'default' }
 );
 
 const MEMORY_CAPTIONS = [
-  'My favorite smile',
-  'Always making memories',
-  'Pure happiness together',
-  'Bestie energy forever',
-  'A moment I treasure',
-  'Laughing our hearts out',
-  'Golden little moment',
-  'Unforgettable days',
-  'Simply iconic, Soni',
-  'Forever my safe place',
-  'Chaos & good vibes',
-  'Little pieces of joy',
-  'Partners in everything',
-  'Sunlight & smiles',
-  'One for the keepsakes',
-  'Still my favorite person',
-  'Magic in ordinary days',
-  'Nothing beats this vibe',
-  'Smiles that stay forever',
-  'Best friend goals',
-  'Captured forever',
-  'Brightening every room',
-  'Our kind of fun',
-  'Zero dull moments',
-  'Warmest memories',
-  'Always better together',
-  'Here for a lifetime',
-  'So proud of you',
-  'Forever grateful for you',
+  'The Laal Saddi.. 🤭🤭',
+  'My Queeen!!',
+  "Can't speak get out of those Eyes",
+  'My lady Don!!',
+  'The Unforgettable momen🤗🤗🥰',
+  'My Cutieee 😘',
+  'Mera shona baccha',
+  'The Unforgettable ride🥰🥹',
+  'Thank youuuuu once again for this wonderfulll celebration mera baccha 🫂🫂',
+  'The Lovely moments',
+  'The hand that I never want to leave and want to hold it for the entire life irrespective of my role in ur life',
+  'My both Queens innone frame😘😘',
+  'My Queen stuns in any dress',
+  'Another lovely movement',
+  'My Red Butterfly',
+  'You can always rest your self on my sholder baccha',
+  'The best movements',
+  'The dish that I love to have and always crave fo😁😁',
+  'Once again happiest birthday meri jaaan 🫂🫂🫂',
+  'Last but not the least have the wonderful day and In sha allah next year I will be with you on ur birthday and you will have the grand celebration 🎉 🎊',
 ];
 
+const getImageOrder = (path: string): number => {
+  const filename = path.split('/').pop() ?? '';
+  const match = filename.match(/^(\d+)\./);
+  return match ? parseInt(match[1], 10) : Number.MAX_SAFE_INTEGER;
+};
+
 const defaultPhotos: PhotoMemory[] = Object.entries(memoryImageModules)
-  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
-  .map(([, src], idx) => ({
-    id: `photo-${idx + 1}`,
-    src,
-    caption: MEMORY_CAPTIONS[idx % MEMORY_CAPTIONS.length],
-    date: `Memory ${idx + 1}`,
-    location: 'Together',
-    alt: `Birthday memory ${idx + 1} with Soni`,
-  }));
+  .filter(([path]) => /^\d+\./.test(path.split('/').pop() ?? ''))
+  .sort(([a], [b]) => getImageOrder(a) - getImageOrder(b))
+  .map(([path, src]) => {
+    const order = getImageOrder(path);
+    const caption = MEMORY_CAPTIONS[order - 1] ?? `Memory ${order}`;
+    return {
+      id: `photo-${order}`,
+      src,
+      caption,
+      date: `Memory ${order}`,
+      location: 'Together',
+      alt: caption,
+    };
+  });
 
 export const birthdayConfig: BirthdayConfig = {
   personName: 'Soni',
