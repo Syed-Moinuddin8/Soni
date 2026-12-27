@@ -31,7 +31,7 @@ export function PersonalizeDrawer({ open, onClose }: PersonalizeDrawerProps) {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanName = name.trim() || 'Soni';
-    const cleanAge = age.replace(/[^0-9]/g, '').slice(0, 3) || '21';
+    const cleanAge = age.replace(/[^0-9]/g, '').slice(0, 3) || '23';
     const paragraphs = letterText
       .split(/\n{2,}/)
       .map((p) => p.trim())
@@ -41,7 +41,7 @@ export function PersonalizeDrawer({ open, onClose }: PersonalizeDrawerProps) {
       personName: cleanName,
       age: cleanAge,
       senderName: sender.trim() || 'Your forever bestie',
-      displayDate: dateLabel.trim() || 'December 27',
+      displayDate: dateLabel.trim() || 'December 28',
       letterGreeting: `Dear ${cleanName},`,
       letterParagraphs: paragraphs.length > 0 ? paragraphs : config.letterParagraphs,
       balloonReasons: config.balloonReasons.map((b, i) => ({

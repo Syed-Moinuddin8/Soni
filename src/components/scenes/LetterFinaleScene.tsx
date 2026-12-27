@@ -35,6 +35,8 @@ export function LetterFinaleScene({ onNext, onReplay }: LetterFinaleSceneProps) 
     ].join('\n');
   }, [config.letterGreeting, config.letterParagraphs, config.letterClosing]);
 
+  const fullChars = useMemo(() => Array.from(fullText), [fullText]);
+
   useEffect(() => {
     if (!opened) {
       setTypedCount(0);
@@ -42,15 +44,16 @@ export function LetterFinaleScene({ onNext, onReplay }: LetterFinaleSceneProps) 
     }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      setTypedCount(fullText.length);
+      setTypedCount(fullChars.length);
       return;
     }
-    if (typedCount >= fullText.length) return;
-    const ch = fullText[typedCount];
-    const delay = ch === '\n' ? 120 : ch === '.' || ch === ',' ? 48 : 20;
-    const t = window.setTimeout(() => setTypedCount((n) => n + 1), delay);
+    if (typedCount >= fullChars.length) return;
+    const ch = fullChars[typedCount];
+    const step = fullChars.length > 600 ? 3 : 1;
+    const delay = ch === '\n' ? 42 : ch === '.' || ch === ',' ? 24 : fullChars.length > 600 ? 18 : 20;
+    const t = window.setTimeout(() => setTypedCount((n) => Math.min(fullChars.length, n + step)), delay);
     return () => window.clearTimeout(t);
-  }, [opened, typedCount, fullText]);
+  }, [opened, typedCount, fullChars]);
 
   const handleOpenEnvelope = () => {
     setOpened(true);
@@ -70,7 +73,7 @@ export function LetterFinaleScene({ onNext, onReplay }: LetterFinaleSceneProps) 
     window.setTimeout(() => setWishSaved(false), 2600);
   };
 
-  const doneTyping = typedCount >= fullText.length;
+  const doneTyping = typedCount >= fullChars.length;
 
   return (
     <motion.section
@@ -167,8 +170,8 @@ export function LetterFinaleScene({ onNext, onReplay }: LetterFinaleSceneProps) 
                 <Heart className="w-4 h-4 fill-[#ee522e] text-[#ee522e]" strokeWidth={1.5} />
               </div>
 
-              <div className="font-serif text-[1.03rem] min-[390px]:text-[1.1rem] sm:text-[1.28rem] leading-[1.68] sm:leading-[1.72] whitespace-pre-line min-h-[12rem] sm:min-h-[15rem] text-[#352622] break-words">
-                {fullText.slice(0, typedCount)}
+              <div className="font-serif text-[1.03rem] min-[390px]:text-[1.1rem] sm:text-[1.2rem] leading-[1.7] whitespace-pre-line min-h-[12rem] sm:min-h-[15rem] text-[#352622] break-words">
+                {fullChars.slice(0, typedCount).join('')}
                 {!doneTyping && (
                   <span
                     aria-hidden="true"
@@ -191,7 +194,7 @@ export function LetterFinaleScene({ onNext, onReplay }: LetterFinaleSceneProps) 
                 {!doneTyping ? (
                   <button
                     type="button"
-                    onClick={() => setTypedCount(fullText.length)}
+                    onClick={() => setTypedCount(fullChars.length)}
                     className="hover:text-[#2b211f] underline underline-offset-4 cursor-pointer touch-manipulation py-1"
                   >
                     Show full letter
